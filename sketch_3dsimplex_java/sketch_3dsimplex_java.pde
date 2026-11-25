@@ -4,22 +4,50 @@ final int LAYER_SIZE = 4096; //default: 256
 final int ATLAS_DIMENSION = 4096;
 final int GRID_SIZE = 8;
 //16 means 16 points, per noise grid.
-/*
-NoiseMaker3D pm = new NoiseMakerComposite()
-  .add(new VoronoiMaker3D().setScale(16).setSeed(1212.1).initialize())
-  .add(new VoronoiMaker3D().setScale(24).setSeed(1412.1).initialize())
-  .add(new VoronoiMaker3D().setScale(32).setSeed(1552.1).initialize())
-  .add(new VoronoiMaker3D().setScale(48).setSeed(1132.1).initialize());
+
+NoiseMakerComposite NoiseCompositeR = new NoiseMakerComposite()
+  .add(new VoronoiMaker3D().setScale(4).setSeed(1212.1).initialize())
+  .add(new VoronoiMaker3D().setScale(8).setSeed(1412.1).initialize());
+  
+  
+NoiseMakerComposite NoiseCompositeG = new NoiseMakerComposite()
+  .add(new VoronoiMaker3D().setScale(4).setSeed(1613.1).initialize())
+  .add(new VoronoiMaker3D().setScale(8).setSeed(1513.1).initialize());
+  
+NoiseMakerComposite NoiseCompositeB = new NoiseMakerComposite()
+  .add(new VoronoiMaker3D().setScale(4).setSeed(213.1).initialize())
+  .add(new VoronoiMaker3D().setScale(8).setSeed(3513.1).initialize());
+
+//Perlin composite
+//NoiseMaker3D pm = new NoiseMakerComposite().
+//add(new PerlinMaker3D().setScale(4).setSeed(4106).initialize()).
+//add(new PerlinMaker3D().setScale(8).setSeed(4106).initialize()).
+//add(new PerlinMaker3D().setScale(16).setSeed(4106).initialize())
+;//new NoiseMakerMultiChannel().setR(NoiseCompositeR).setG(NoiseCompositeG).setB(NoiseCompositeB).setFileName("fx_voronoi_004.png");
+
+//Simplex composite
+NoiseMaker3D pm = new NoiseMakerComposite().
+add(new SimplexMaker3D().setScale(4).setSeed(4106).initialize()).
+add(new SimplexMaker3D().setScale(8).setSeed(4106).initialize()).
+add(new SimplexMaker3D().setScale(16).setSeed(4106).initialize()).
+setFileName("simplex_01");
+
+
+/*new NoiseMakerComposite()
+  .add(new VoronoiMaker3D().setScale(4).setSeed(1212.1).initialize())
+  .add(new VoronoiMaker3D().setScale(8).setSeed(1412.1).initialize())
+  .add(new VoronoiMaker3D().setScale(16).setSeed(1552.1).initialize())
+  .add(new VoronoiMaker3D().setScale(32).setSeed(1132.1).initialize());*/
   //.add(new VoronoiMaker3D().setScale(8).setSeed(4412.1).setFlipped(true).initialize())
   //.add(new PerlinMaker3D().setScale(4).setSeed(12132.1).initialize())
-  //.add(new PerlinMaker3D().setScale(8).setSeed(1232.1).initialize());*/
+  //.add(new PerlinMaker3D().setScale(8).setSeed(1232.1).initialize());
   
-NoiseMaker3D pm = new CellMaker3D().setScale(16).setSeed(1212.1).setNormalized(true).initialize();
-
-/*new NoiseMakerMultiChannel()
-  .setR(new CellMaker3D().setScale(16).setSeed(1212.1).setFlipped().initialize())
-  .setG(new CellMaker3D().setScale(16).setSeed(1412.1).setFlipped().initialize())
-  .setB(new CellMaker3D().setScale(16).setSeed(1612.1).setFlipped().initialize())
+//NoiseMaker3D pm = new VoronoiMaker3D().setScale(8).setSeed(1212.1).setNormalized(true).initialize();
+/*
+new NoiseMakerMultiChannel()
+  .setR(new VoronoiMaker3D().setScale(12).setSeed(1212.1).setFlipped().initialize())
+  .setG(new VoronoiMaker3D().setScale(12).setSeed(1412.1).setFlipped().initialize())
+  .setB(new VoronoiMaker3D().setScale(12).setSeed(1612.1).setFlipped().initialize())
   .setFileName("CellNoise_01");*/
 
 int step_val;
