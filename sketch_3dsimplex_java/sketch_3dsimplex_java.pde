@@ -25,12 +25,18 @@ NoiseMakerComposite NoiseCompositeB = new NoiseMakerComposite()
 //add(new PerlinMaker3D().setScale(16).setSeed(4106).initialize())
 ;//new NoiseMakerMultiChannel().setR(NoiseCompositeR).setG(NoiseCompositeG).setB(NoiseCompositeB).setFileName("fx_voronoi_004.png");
 
+//Blue noise: scale is the mask resolution in texels (use a power of two).
+//The 4096 sheet repeats that tile, and "<name>_mask.png" is saved at native size.
+final boolean USE_BLUE_NOISE = true;
+
 //Simplex composite
-NoiseMaker3D pm = new NoiseMakerComposite().
-add(new SimplexMaker3D().setScale(4).setSeed(4106).initialize()).
-add(new SimplexMaker3D().setScale(8).setSeed(4106).initialize()).
-add(new SimplexMaker3D().setScale(16).setSeed(4106).initialize()).
-setFileName("simplex_01");
+NoiseMaker3D pm = USE_BLUE_NOISE
+  ? new BlueNoiseMaker3D().setScale(256).setSeed(1).initialize().setFileName("blue_noise_01")
+  : new NoiseMakerComposite().
+    add(new SimplexMaker3D().setScale(4).setSeed(4106).initialize()).
+    add(new SimplexMaker3D().setScale(8).setSeed(4106).initialize()).
+    add(new SimplexMaker3D().setScale(16).setSeed(4106).initialize()).
+    setFileName("simplex_01");
 
 
 /*new NoiseMakerComposite()
@@ -78,6 +84,9 @@ void draw(){
     if(!hasStopped){
       String saveName = pm.getFileName() + ".png";
       offscreen.save(saveName);
+      if (pm instanceof BlueNoiseMaker3D) {
+        ((BlueNoiseMaker3D) pm).saveMask(pm.getFileName() + "_mask");
+      }
       print("File saved as " + saveName);
       hasStopped = true;
     }
