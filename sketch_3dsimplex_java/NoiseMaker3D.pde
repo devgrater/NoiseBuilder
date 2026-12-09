@@ -2,6 +2,7 @@
 class NoiseMaker3D{
   int scale = 1;
   float seed = 1.661;
+  float colorSeed = 1.711;
   boolean flipped = false;
   boolean normalized = false;
   protected String name = "Generic";
@@ -41,6 +42,12 @@ class NoiseMaker3D{
   
   public NoiseMaker3D setSeed(float seed){
     this.seed = seed;
+    this.colorSeed = seed;
+    return this;
+  }
+  
+  public NoiseMaker3D setColorSeed(float colorSeed){
+    this.colorSeed = colorSeed;
     return this;
   }
   

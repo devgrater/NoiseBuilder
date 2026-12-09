@@ -3,6 +3,7 @@ class CellMaker3D extends NoiseMaker3D{
     
   private ArrayList<PVector> pointCloud; 
   private ArrayList<PVector> pval;
+  public float colorSeed;
   
   
   public CellMaker3D(){
@@ -14,6 +15,13 @@ class CellMaker3D extends NoiseMaker3D{
     initialize();
   }
   
+  @Override 
+  public NoiseMaker3D setSeed(float seed){
+    super.setSeed(seed);
+    this.colorSeed = seed;
+    return this;
+  }
+  
   @Override
   public NoiseMaker3D initialize(){
     randomSeed((long)this.seed * 100000);
@@ -23,9 +31,19 @@ class CellMaker3D extends NoiseMaker3D{
     for(int i = 0; i < scale; i++){
       for(int j = 0; j < scale; j++){
         for(int k = 0; k < scale; k++){
-          //PVector scatter = getRandomScatter(i, j, k);
-          pointCloud.add(new PVector(random(0,1), random(0,1), random(0,1)));
-          pval.add(new PVector(random(0,1), random(0,1), random(0,1)));
+          PVector scatter = getRandomScatter(i, j, k);
+          pointCloud.add(scatter);
+          //pval.add(new PVector(random(0,1), random(0,1), random(0.5,1)));
+        }
+      }
+    }
+    randomSeed((long)this.colorSeed * 100001);
+    for(int i = 0; i < scale; i++){
+      for(int j = 0; j < scale; j++){
+        for(int k = 0; k < scale; k++){
+        
+          //pointCloud.add(new PVector(random(0,1), random(0,1), random(0,1)));
+          pval.add(new PVector(random(0,1), random(0,1), random(0.5,1)));
         }
       }
     }
@@ -91,6 +109,16 @@ class CellMaker3D extends NoiseMaker3D{
     }
     
     return color(toIntColor(v.x), toIntColor(v.y), toIntColor(v.z));
+  }
+  
+  private PVector getRandomScatter(int x, int y, int z){
+    return new PVector(
+    //noisefunction is fucking expensive...
+    //only record the offset from the original position, as we have wrap arounds.
+      noiseFunction(y, z),
+      noiseFunction(x, z),
+      noiseFunction(x, y)
+    );
   }
   
   private PVector nearestDistance(int fx, int fy, int fz, int cx, int cy, int cz, float x, float y, float z){
